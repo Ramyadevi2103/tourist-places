@@ -19,8 +19,8 @@ function App() {
 
   const fetchPlaces = async () => {
     setLoading(true);
-    const res = await axios.get("http://localhost:5000/api/places");
-    setPlaces(res.data);
+    const res = await axios.get("https://tourist-backend-8ey4.onrender.com/api/places");
+    setPlaces(res.data); 
     setLoading(false);
   };
 
@@ -28,7 +28,7 @@ function App() {
     fetchPlaces();
   }, []);
 
-  return (
+  return (  
     <Router>
       <Navbar />
       <Routes>

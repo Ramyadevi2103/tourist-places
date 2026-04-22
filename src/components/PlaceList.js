@@ -21,7 +21,7 @@ const PlaceList = ({ places, fetchPlaces, setPlaces, setEditPlace, loading }) =>
     if (!confirmDelete) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/places/${id}`);
+      await axios.delete(`https://tourist-backend-8ey4.onrender.com/api/places/${id}`);
       fetchPlaces(); //refresh list after delete
       toast.success("Place deleted successfully!!");
     } catch (error) {
@@ -45,7 +45,7 @@ const PlaceList = ({ places, fetchPlaces, setPlaces, setEditPlace, loading }) =>
       setAnimatingId(id);
 
       const res = await axios.put(
-        `http://localhost:5000/api/places/like/${id}`,
+        `https://tourist-backend-8ey4.onrender.com/api/places/like/${id}`,
         { userId }
       );
 
@@ -82,7 +82,7 @@ const PlaceList = ({ places, fetchPlaces, setPlaces, setEditPlace, loading }) =>
       if (!data?.comment || !data?.rating) return;
 
       const res = await axios.post(
-        `http://localhost:5000/api/places/review/${id}`,
+        `https://tourist-backend-8ey4.onrender.com/api/places/review/${id}`,
         {
           user,
           userId,
@@ -112,7 +112,7 @@ const PlaceList = ({ places, fetchPlaces, setPlaces, setEditPlace, loading }) =>
   const handleDeleteReview = async (placeId, reviewId) => {
     try {
       const res = await axios.delete(
-        `http://localhost:5000/api/places/review/${placeId}/${reviewId}`
+        `https://tourist-backend-8ey4.onrender.com/api/places/review/${placeId}/${reviewId}`
       );
 
       const updatedPlace = res.data;
@@ -131,7 +131,7 @@ const PlaceList = ({ places, fetchPlaces, setPlaces, setEditPlace, loading }) =>
       const data = reviewData[placeId];
 
       const res = await axios.put(
-        `http://localhost:5000/api/places/review/${placeId}/${reviewId}`,
+        `https://tourist-backend-8ey4.onrender.com/api/places/review/${placeId}/${reviewId}`,
         {
           comment: data.comment,
           rating: data.rating

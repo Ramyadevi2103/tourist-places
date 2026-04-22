@@ -34,7 +34,7 @@ const AddPlace = ({ fetchPlaces, editPlace, setEditPlace }) => {
             if (editPlace) {
                 // UPDATE
                 await axios.put(
-                    `http://localhost:5000/api/places/${editPlace._id}`,
+                    `https://tourist-backend-8ey4.onrender.com/api/places/${editPlace._id}`,
                     formData
                 );
                 toast.success("Place updated successfully!!");
@@ -42,7 +42,7 @@ const AddPlace = ({ fetchPlaces, editPlace, setEditPlace }) => {
             } else {
                 // ADD
                 await axios.post(
-                    "http://localhost:5000/api/places/add",
+                    "https://tourist-backend-8ey4.onrender.com/api/places/add",
                     formData
                 );
                 toast.success("Place added successfully!!");
